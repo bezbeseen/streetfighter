@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1426" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jamie Manual" />
+  <title>Jamie Field Manual — SF6 Silver Edition</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sf-ink: #0b1426;
+      --sf-panel: #132038;
+      --sf-yellow: #ffd100;
+      --sf-yellow-soft: #ffe566;
+      --sf-red: #e6392b;
+      --sf-cyan: #3de7ff;
+      --sf-paper: #fff9eb;
+      --sf-paper-2: #fff3d1;
+      --sf-muted: #6b7a94;
+      --nav-h: 4.25rem;
+    }
+
+    * { -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Nunito", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 120% 60% at 50% -10%, rgba(255, 209, 0, 0.18), transparent 55%),
+        radial-gradient(ellipse 80% 40% at 100% 20%, rgba(61, 231, 255, 0.08), transparent 45%),
+        var(--sf-ink);
+      color: var(--sf-paper);
+      padding-bottom: calc(var(--nav-h) + 1.5rem + env(safe-area-inset-bottom));
+      min-height: 100dvh;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: "Bangers", system-ui, sans-serif;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(255, 209, 0, 0.16), transparent 50%),
+        linear-gradient(180deg, var(--sf-panel), rgba(11, 20, 38, 0.2));
+      border-bottom: 4px solid var(--sf-yellow);
+      padding: 1.75rem 0 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "K.O. GREED";
+      position: absolute;
+      right: -0.5rem;
+      top: 0.4rem;
+      font-family: "Bangers", sans-serif;
+      font-size: clamp(3rem, 18vw, 6rem);
+      color: rgba(255, 209, 0, 0.07);
+      transform: rotate(-8deg);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .badge-sf {
+      background: var(--sf-yellow);
+      color: var(--sf-ink);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+    }
+
+    .badge-rec {
+      background: var(--sf-red);
+      color: #fff;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.68rem;
+    }
+
+    .badge-drink {
+      background: var(--sf-cyan);
+      color: var(--sf-ink);
+      font-weight: 800;
+      font-size: 0.68rem;
+    }
+
+    .section-block {
+      scroll-margin-top: 0.75rem;
+      padding-top: 1.25rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title {
+      color: var(--sf-yellow);
+      font-size: clamp(1.85rem, 7vw, 2.4rem);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-sub {
+      color: var(--sf-muted);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .paper {
+      background: var(--sf-paper);
+      color: #1a2233;
+      border-radius: 1rem;
+      padding: 1rem 1rem 0.85rem;
+      margin-bottom: 1rem;
+      border: 3px solid #1a2233;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .paper h3, .paper h4 {
+      color: #b31212;
+      margin-top: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .paper h3:first-child, .paper > h3:first-of-type {
+      margin-top: 0;
+    }
+
+    .paper p, .paper li {
+      font-size: 0.98rem;
+      line-height: 1.45;
+    }
+
+    .paper ul, .paper ol {
+      padding-left: 1.15rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .paper hr {
+      border-top: 2px dashed rgba(26, 34, 51, 0.25);
+      opacity: 1;
+      margin: 0.9rem 0;
+    }
+
+    .callout {
+      background: var(--sf-paper-2);
+      border-left: 5px solid var(--sf-red);
+      border-radius: 0.5rem;
+      padding: 0.75rem 0.85rem;
+      margin: 0.75rem 0;
+      font-weight: 700;
+    }
+
+    .callout.green {
+      border-left-color: #1f9d55;
+      background: #e8fff0;
+    }
+
+    .callout.yellow {
+      border-left-color: #d4a000;
+      background: #fff6cc;
+    }
+
+    .notation {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-weight: 600;
+      font-size: 0.86rem;
+      background: #1a2233;
+      color: var(--sf-yellow-soft);
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.55rem;
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+      margin: 0.45rem 0 0.7rem;
+      border: 2px solid #000;
+    }
+
+    code, .mono {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-weight: 600;
+      font-size: 0.88em;
+      background: rgba(26, 34, 51, 0.08);
+      color: #8a0f0f;
+      padding: 0.08em 0.28em;
+      border-radius: 0.25rem;
+    }
+
+    .table-sf {
+      --bs-table-bg: transparent;
+      font-size: 0.88rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .table-sf th {
+      background: #1a2233;
+      color: var(--sf-yellow);
+      border-color: #1a2233;
+      white-space: nowrap;
+    }
+
+    .table-sf td {
+      border-color: rgba(26, 34, 51, 0.15);
+      vertical-align: top;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 0.75rem;
+      border-radius: 0.5rem;
+      border: 2px solid #1a2233;
+    }
+
+    .mantra {
+      font-family: "Bangers", sans-serif;
+      font-size: 1.35rem;
+      color: var(--sf-ink);
+      background: var(--sf-yellow);
+      display: inline-block;
+      padding: 0.35rem 0.65rem;
+      border: 3px solid #000;
+      box-shadow: 3px 3px 0 #000;
+      transform: rotate(-1.5deg);
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .tree {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      background: #1a2233;
+      color: #d7e2f5;
+      padding: 0.75rem;
+      border-radius: 0.55rem;
+      white-space: pre-wrap;
+      border: 2px solid #000;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    .sticky-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1030;
+      background: rgba(11, 20, 38, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 3px solid var(--sf-yellow);
+      padding: 0.45rem 0.35rem calc(0.45rem + env(safe-area-inset-bottom));
+    }
+
+    .sticky-nav .nav-scroll {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0 0.25rem;
+    }
+
+    .sticky-nav .nav-scroll::-webkit-scrollbar { display: none; }
+
+    .sticky-nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--sf-ink);
+      background: var(--sf-yellow);
+      font-family: "Bangers", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      padding: 0.45rem 0.7rem;
+      border-radius: 999px;
+      border: 2px solid #000;
+      white-space: nowrap;
+    }
+
+    .sticky-nav a.active {
+      background: var(--sf-red);
+      color: #fff;
+    }
+
+    .toc-chip {
+      display: inline-block;
+      background: var(--sf-panel);
+      color: var(--sf-yellow);
+      border: 2px solid var(--sf-yellow);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      margin: 0.2rem;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .toc-chip:hover { color: #fff; background: #1c2d4d; }
+
+    .how-phone {
+      background: var(--sf-panel);
+      border: 2px dashed var(--sf-cyan);
+      border-radius: 1rem;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+
+    .how-phone h3 { color: var(--sf-cyan); }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+      .sticky-nav, .hero::after, .no-print { display: none !important; }
+      .paper {
+        box-shadow: none;
+        break-inside: avoid;
+        border-width: 1px;
+      }
+      .section-title { color: #b31212; }
+      .notation { color: #000; background: #f0f0f0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+        <span class="badge badge-sf">SF6</span>
+        <span class="badge badge-rec">Silver Edition</span>
+        <span class="badge badge-drink">Jamie Only</span>
+      </div>
+      <h1 class="mb-1" style="font-size: clamp(2.4rem, 12vw, 3.6rem); color: var(--sf-yellow); text-shadow: 3px 3px 0 #000;">
+        Jamie Field Manual
+      </h1>
+      <p class="mb-2 fw-bold" style="max-width: 34rem; color: #d7e2f5;">
+        Couch-ready arcade binder for old-school Silver players who want wins — not combo exhibition cosplay.
+      </p>
+      <p class="mb-0 small" style="color: var(--sf-muted);">
+        Reliability &gt; max damage · Drink 2 is the spike · Hit finish / Block stop
+      </p>
+    </div>
+  </header>
+
+  <main class="container py-3">
+    <!-- HOME / HOW -->
+    <section id="home" class="section-block">
+      <h2 class="section-title">ROUND 1 — FIGHT!</h2>
+      <p class="section-sub">How to use this binder on your phone</p>
+
+      <div class="paper">
+        <h3>North star</h3>
+        <p class="mb-2">Build a simple, dependable Jamie game that holds up under pressure.</p>
+        <div class="mantra">Drink makes you stronger. Greed makes you lose.</div>
+        <hr />
+        <h3>Read order</h3>
+        <ol>
+          <li>Philosophy once</li>
+          <li>Core Buttons + Drink until obvious</li>
+          <li>Lock Trusted Routes A–B first</li>
+          <li>Defense + Situations on ranked night</li>
+        </ol>
+        <div class="callout yellow">
+          If a random combo video disagrees with a <span class="badge badge-rec">Recommended</span> route here — trust the manual first.
+        </div>
+      </div>
+
+      <div class="how-phone no-print">
+        <h3 class="display-font mb-2">Get this on your phone</h3>
+        <ol class="mb-2">
+          <li><strong>AirDrop</strong> <code>index.html</code> to your iPhone → Open in Files → Safari</li>
+          <li>Or AirDrop the whole folder and open <code>index.html</code></li>
+          <li><strong>Add to Home Screen</strong> in Safari for app-like access</li>
+          <li><strong>PDF:</strong> Safari Share → Print → Save as PDF</li>
+        </ol>
+        <p class="mb-0 small" style="color: var(--sf-muted);">
+          Tip: keep this tab open while you lab. Thumb the yellow buttons below to hop sections.
+        </p>
+      </div>
+
+      <div class="mb-2 no-print">
+        <a class="toc-chip" href="#philosophy">00 Philosophy</a>
+        <a class="toc-chip" href="#buttons">01 Buttons</a>
+        <a class="toc-chip" href="#drink">02 Drink</a>
+        <a class="toc-chip" href="#specials">03 Specials</a>
+        <a class="toc-chip" href="#routes">04 Routes</a>
+        <a class="toc-chip" href="#defense">05 Defense</a>
+        <a class="toc-chip" href="#situations">06 Situations</a>
+        <a class="toc-chip" href="#coach">Coach Prompt</a>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section id="philosophy" class="section-block">
+      <h2 class="section-title">00 — Philosophy</h2>
+      <p class="section-sub">Who Jamie is and how you win</p>
+
+      <div class="paper">
+        <h3>Jamie in one sentence</h3>
+        <p>Jamie is a midrange poke-and-pressure character who <strong>starts weaker and becomes stronger as Drink Level rises</strong>.</p>
+        <div class="callout">You do not play one Jamie. You play <strong>Drink Level Jamie</strong>.</div>
+
+        <h3>Win condition (Silver version)</h3>
+        <ol>
+          <li><strong>Survive and poke</strong> at Drink 0–1 without forcing hero sequences.</li>
+          <li><strong>Get drinks safely</strong> after knockdowns, sweeps, and good spacing — not mid-turn.</li>
+          <li>Reach <strong>Drink 2</strong> as your first real power spike (Bakkai + better converts).</li>
+          <li>From Drink 2+, play your turn: convert, threaten, still respect defense.</li>
+          <li>Drink 3–4 is gravy. Nice when free. Not worth dying for.</li>
+        </ol>
+        <div class="callout green"><strong>Silver truth:</strong> Getting to Drink 2 consistently wins more games than knowing Drink 4 routes.</div>
+
+        <h3>This manual assumes you</h3>
+        <ul>
+          <li>Want the same confirm every time</li>
+          <li>Take 5–10% less damage if it never drops</li>
+          <li>Learn by <em>why</em>, not twenty combo trees</li>
+          <li>Come from old-school brain: spacing, turns, anti-airs &gt; Drive Rush spaghetti</li>
+        </ul>
+
+        <h3>Core principles</h3>
+        <ol>
+          <li><strong>Reliability first</strong> — pick the route you can hit while nervous</li>
+          <li><strong>Drink is a round plan</strong> — every KD asks: pressure now, or drink now?</li>
+          <li><strong>One answer, not a menu</strong></li>
+          <li><strong>Why before how</strong> — a move is a tool</li>
+          <li><strong>Fundamentals beat optimization</strong></li>
+        </ol>
+
+        <h3>How the round feels</h3>
+        <div class="table-wrap">
+          <table class="table table-sm table-sf mb-0">
+            <thead><tr><th>Phase</th><th>Drink</th><th>Your job</th></tr></thead>
+            <tbody>
+              <tr><td>Opening</td><td>0</td><td>Don’t get bullied. Poke. Safe drink chances.</td></tr>
+              <tr><td>Setup</td><td>1</td><td>Dive kick enters. Keep building.</td></tr>
+              <tr><td>Spike</td><td>2</td><td>“Real Jamie.” Convert with confidence.</td></tr>
+              <tr><td>Enrich</td><td>3–4</td><td>Command throw / stronger enders. Cash out when free.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>What “good Silver Jamie” looks like</h3>
+        <ul>
+          <li>Anti-air jumps more than you eat them</li>
+          <li>Stop Freeflow on block after hit 1 (usually)</li>
+          <li>At least one clean drink per round without getting launched</li>
+          <li>One light confirm + one medium poke confirm that almost never drop</li>
+          <li>Not searching for max damage mid-match</li>
+        </ul>
+
+        <h3>This week’s training</h3>
+        <p>Pick <strong>one</strong> drill from Core Buttons, Trusted Routes, and Defense. Fifteen focused minutes beats an hour of random combo browsing.</p>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section id="buttons" class="section-block">
+      <h2 class="section-title">01 — Core Buttons</h2>
+      <p class="section-sub">Everyday normals. Learn these before specials.</p>
+
+      <div class="paper">
+        <h3>Starter Kit — memorize first</h3>
+        <div class="table-wrap">
+          <table class="table table-sm table-sf mb-0">
+            <thead><tr><th>Button</th><th>Input</th><th>Job</th></tr></thead>
+            <tbody>
+              <tr><td>Crouching MK</td><td><code>crMK</code></td><td>Primary low poke / confirm</td></tr>
+              <tr><td>Standing MK</td><td><code>sMK</code></td><td>Midrange poke</td></tr>
+              <tr><td>Crouching HP</td><td><code>crHP</code></td><td>Reliable anti-air</td></tr>
+              <tr><td>Standing LK</td><td><code>sLK</code></td><td>Light pressure glue</td></tr>
+              <tr><td>Crouching LK</td><td><code>crLK</code></td><td>Low light starter</td></tr>
+              <tr><td>Standing HP</td><td><code>sHP</code></td><td>Close multi-hit / DI break</td></tr>
+              <tr><td>Sweep TC</td><td><code>crHK ~ HK ~ P</code></td><td>KD + drink (Phantom Sway)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0 small fw-bold">Everything else is secondary until these feel automatic.</p>
+      </div>
+
+      <div class="paper">
+        <h3>Crouching Medium Kick — <code>crMK</code></h3>
+        <p><strong>Purpose:</strong> Main low poke. Opens people up. Cancels into specials.</p>
+        <p><strong>When:</strong> Footsies convert range · they stand too much · default “I think this hits” button</p>
+        <p><strong>When not:</strong> Max-range panic · as anti-air · already minus and mashing</p>
+        <p><strong>Best use:</strong></p>
+        <div class="notation">crMK xx ⬇️↘️➡️ + MP</div>
+        <p>On block, often stop after rekka hit 1.</p>
+        <p><strong>Mistakes:</strong> Full Freeflow on block · poking from “it reached once” range</p>
+        <div class="callout yellow"><strong>Drill:</strong> Only cancel <code>crMK</code> on <em>hit</em>. Goal: 20 clean confirms.</div>
+      </div>
+
+      <div class="paper">
+        <h3>Standing Medium Kick — <code>sMK</code></h3>
+        <p><strong>Purpose:</strong> Premiere midrange poke. Slightly slower than <code>crMK</code>, often better vs some lows.</p>
+        <p><strong>When:</strong> Contested midrange · want a mid poke · later DR confirms</p>
+        <p><strong>When not:</strong> Your only poke forever · point-blank (lights better)</p>
+        <div class="callout yellow"><strong>Drill:</strong> Only press <code>sMK</code> when you believe it’ll hit or force respect. Count whiffs.</div>
+      </div>
+
+      <div class="paper">
+        <h3>Crouching Heavy Punch — <code>crHP</code></h3>
+        <p><strong>Purpose:</strong> Your <strong>easiest reliable anti-air</strong>. Low reward, high consistency.</p>
+        <p><strong>When:</strong> Normal jump-ins · not ready for Arrow Kick yet</p>
+        <p><strong>When not:</strong> Cross-ups · invuln wake-up (that’s OD Arrow Kick)</p>
+        <div class="callout yellow"><strong>Drill:</strong> Jump-ins both sides. Only <code>crHP</code> for 5 minutes. Score clean AA rate.</div>
+      </div>
+
+      <div class="paper">
+        <h3>Standing / Crouching Lights — <code>sLK</code> · <code>crLK</code></h3>
+        <p><code>sLK</code>: light confirm glue, sticky pressure.<br />
+        <code>crLK</code>: low light starter for safe confirms.</p>
+        <div class="notation">crLK > crLP > sLK xx ⬇️↘️➡️ + LP ~ ➡️+K ~ ➡️+K</div>
+        <p class="mb-0">Light confirm into Freeflow Kicks = guaranteed drink.</p>
+      </div>
+
+      <div class="paper">
+        <h3>Standing Heavy Punch — <code>sHP</code></h3>
+        <p>Close multi-hit. Breaks DI armor. Safe-ish up close. Not a midrange poke. Not an AA.</p>
+      </div>
+
+      <div class="paper">
+        <h3>Phantom Sway — <code>crHK ~ HK ~ P</code></h3>
+        <p><strong>Purpose:</strong> Sweep TC → knockdown + drink on punch follow-up.</p>
+        <p><strong>When:</strong> Want drink <em>and</em> KD · can confirm follow-ups</p>
+        <p><strong>When not:</strong> On block (very punishable) · need immediate meaty more than drink</p>
+        <div class="callout green"><strong>Silver rule:</strong> Hit sweep + confirm → taking the drink is often correct while climbing to Drink 2.</div>
+        <div class="callout yellow"><strong>Drill:</strong> Confirm Phantom Sway ×15, then dash + <code>sMK</code> meaty.</div>
+      </div>
+
+      <div class="paper">
+        <h3>Ignore for now</h3>
+        <ul class="mb-0">
+          <li>Deep Drive Rush routing</li>
+          <li>Every Drink 4 target combo path</li>
+          <li>Max damage PC corner routes</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DRINK -->
+    <section id="drink" class="section-block">
+      <h2 class="section-title">02 — Drink System</h2>
+      <p class="section-sub">Jamie’s entire identity. Deep-read this one.</p>
+
+      <div class="paper">
+        <h3>What Drink Level does</h3>
+        <ol>
+          <li>Raises damage (below average early → above average late)</li>
+          <li>Unlocks tools</li>
+          <li>Changes your win condition</li>
+        </ol>
+        <div class="table-wrap">
+          <table class="table table-sm table-sf mb-0">
+            <thead><tr><th>Lv</th><th>Vibe</th><th>Key unlocks</th></tr></thead>
+            <tbody>
+              <tr><td><strong>0</strong></td><td>Weakest</td><td>Drink, Freeflow, Swagger, Arrow Kick, Phantom Sway</td></tr>
+              <tr><td><strong>1</strong></td><td>Climbing</td><td><strong>Dive Kick</strong>, Bitter Strikes, longer <code>sLP</code></td></tr>
+              <tr><td><strong>2</strong></td><td>SPIKE</td><td><strong>Bakkai</strong>, Full Moon Kick, longer <code>fMK</code></td></tr>
+              <tr><td><strong>3</strong></td><td>Strong</td><td><strong>Tenshin</strong>, Intoxicated Assault</td></tr>
+              <tr><td><strong>4</strong></td><td>Peak</td><td>Hermit Punch, Ransui Haze, enhanced Freeflow</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout green"><strong>Silver target:</strong> Drink 2 = “I have my real character now.”</div>
+      </div>
+
+      <div class="paper">
+        <h3>How you gain drinks</h3>
+        <div class="table-wrap">
+          <table class="table table-sm table-sf mb-0">
+            <thead><tr><th>Method</th><th>Notes</th><th>Reliability</th></tr></thead>
+            <tbody>
+              <tr><td>Devil Inside <code>⬇️⬇️+P</code></td><td>Hold = more risk</td><td>Only spaced / after KD</td></tr>
+              <tr><td>Forward throw</td><td>Hold variants in practice</td><td>When throw is already correct</td></tr>
+              <tr><td>Freeflow Kicks</td><td><code>⬇️↘️➡️+P ~ ➡️+K ~ ➡️+K</code></td><td><strong>Guaranteed drink</strong></td></tr>
+              <tr><td>Phantom Sway</td><td><code>crHK ~ HK ~ P</code></td><td>Strong grounded route</td></tr>
+              <tr><td>OD Swagger</td><td>Often sets up two drinks</td><td>Meter for levels</td></tr>
+              <tr><td>SA2</td><td>Temp boost toward DL4 toolkit</td><td>Advanced</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0"><strong>Old-school default:</strong> Knockdown → <code>⬇️⬇️+P</code> <em>or</em> Freeflow Kicks / Phantom Sway to lock the drink.</p>
+      </div>
+
+      <div class="paper">
+        <h3>When drinking is correct</h3>
+        <ul>
+          <li>Hard KD and they can’t punish that range</li>
+          <li>Full screen vs slow approach characters</li>
+          <li>After KD specials that leave you safe/far enough</li>
+          <li>They keep backing off after exchanges</li>
+        </ul>
+        <h4>Green lights</h4>
+        <ol>
+          <li>Full Freeflow Strikes <strong>on hit</strong> (learn which locals can punish the drink)</li>
+          <li>Freeflow <strong>Kicks</strong> on hit (drink built in — safest philosophy)</li>
+          <li>Phantom Sway drink follow-up</li>
+          <li>OD Swagger tumble when you earned the space</li>
+        </ol>
+
+        <h3>When drinking is suicide</h3>
+        <ul>
+          <li>Mid-screen and they still have a turn</li>
+          <li>You’re minus and “hoping”</li>
+          <li>Fireball characters loaded in punish range</li>
+          <li>Already Drink 2+ and the round is about closing</li>
+        </ul>
+        <p class="mb-0">Neutral drink ≈ 50 frames of “please hit me.” Don’t spam it.</p>
+      </div>
+
+      <div class="paper">
+        <h3>Gameplan by band</h3>
+        <h4>Drink 0–1 — Survive &amp; invest</h4>
+        <p>Poke <code>crMK</code>/<code>sMK</code> · Freeflow converts · prefer <strong>Kicks</strong> for drink · AA jumps · Light Dive Kick carefully at DL1.<br />
+        <strong>Win:</strong> Reach Drink 2 with life still competitive.</p>
+        <h4>Drink 2 — Real Jamie</h4>
+        <p>Bakkai online · stop greed-drinking every KD · play for confirmed damage.<br />
+        <strong>Win:</strong> Take rounds with tools + life lead.</p>
+        <h4>Drink 3–4 — Enrichment</h4>
+        <p>Tenshin threatens turtles · stronger enders · still don’t drop reliable routes for style.<br />
+        <strong>Win:</strong> Close the round. Don’t die for one more sip.</p>
+      </div>
+
+      <div class="paper">
+        <h3>The only decision tree you need</h3>
+        <div class="tree">Did I get a knockdown?
+ ├─ Below Drink 2?
+ │   ├─ YES → Prefer drink
+ │   └─ NO  → Prefer oki / damage
+ └─ No KD → Do NOT drink unless fullscreen safe</div>
+        <h3>Common Silver mistakes</h3>
+        <ol>
+          <li>Drinking after blocked nonsense</li>
+          <li>Never drinking → “why is Jamie weak?”</li>
+          <li>Forcing Dive Kick / Bakkai before spacing sense</li>
+          <li>Holding drink in neutral as a dare</li>
+        </ol>
+        <div class="callout yellow"><strong>Drill (10 min):</strong> Convert → say out loud “drink or oki?” before you act. Below DL2, take drink unless obviously punishable.</div>
+      </div>
+    </section>
+
+    <!-- SPECIALS -->
+    <section id="specials" class="section-block">
+      <h2 class="section-title">03 — Specials by Job</h2>
+      <p class="section-sub">Not a movelist. A toolbox.</p>
+
+      <div class="paper">
+        <h3>Job map</h3>
+        <div class="table-wrap">
+          <table class="table table-sm table-sf mb-0">
+            <thead><tr><th>Job</th><th>Tool</th><th>Input</th><th>DL</th></tr></thead>
+            <tbody>
+              <tr><td>Convert</td><td>Freeflow Strikes</td><td><code>⬇️↘️➡️+P ~ ➡️+P ~ ➡️+P</code></td><td>0</td></tr>
+              <tr><td>Convert + drink</td><td>Freeflow Kicks</td><td><code>⬇️↘️➡️+P ~ ➡️+K ~ ➡️+K</code></td><td>0</td></tr>
+              <tr><td>Advance</td><td>Swagger Step</td><td><code>⬇️↙️⬅️+P</code></td><td>0</td></tr>
+              <tr><td>AA / reversal</td><td>Arrow Kick</td><td><code>➡️⬇️↘️+K</code> (OD KK)</td><td>0</td></tr>
+              <tr><td>Manual drink</td><td>Devil Inside</td><td><code>⬇️⬇️+P</code></td><td>0</td></tr>
+              <tr><td>Space / approach</td><td>Dive Kick</td><td><code>j.⬇️↙️⬅️+K</code></td><td>1+</td></tr>
+              <tr><td>Heavy convert</td><td>Bakkai</td><td><code>⬇️↘️➡️+K</code></td><td>2+</td></tr>
+              <tr><td>Command grab</td><td>Tenshin</td><td><code>➡️↘️⬇️↙️⬅️+K</code></td><td>3+</td></tr>
+              <tr><td>Swagger ender</td><td>Hermit Punch</td><td><code>⬇️↙️⬅️+P ~ ➡️+P</code></td><td>4+</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="paper">
+        <h3>Freeflow Strikes</h3>
+        <div class="notation">⬇️↘️➡️ + P → ➡️+P → ➡️+P</div>
+        <p>Primary confirm ender. Hit 1 often ~−6 on block. Hits 2–3 on block = asking to die.</p>
+        <div class="mantra">Hit = finish. Block = stop early.</div>
+        <div class="callout yellow"><strong>Drill:</strong> Dummy randomly blocks after hit 1. Withhold follow-ups unless you saw the hit.</div>
+      </div>
+
+      <div class="paper">
+        <h3>Freeflow Kicks</h3>
+        <div class="notation">⬇️↘️➡️ + P ~ ➡️+K ~ ➡️+K</div>
+        <p>Less damage / worse oki feel — <strong>guarantees a drink</strong>. Use while climbing 0→2. Skip when DL2+ and you want life/oki.</p>
+      </div>
+
+      <div class="paper">
+        <h3>Swagger Step</h3>
+        <div class="notation">⬇️↙️⬅️ + P</div>
+        <p>Advancing punch. Closes space. Whiff punish / spaced approach. Not fireball invuln. Don’t HP swagger on vibes.</p>
+        <div class="callout yellow"><strong>Drill:</strong> MP Swagger only as a whiff punish. No whiff seen = don’t press it.</div>
+      </div>
+
+      <div class="paper">
+        <h3>Arrow Kick</h3>
+        <div class="notation">➡️⬇️↘️ + K · OD: ➡️⬇️↘️ + KK</div>
+        <p>DP-style AA / wake-up. Stays lower than classic shoryus — timing matters. Meterless is highly punishable. OD loses to DI.</p>
+        <p><strong>Silver AA priority:</strong> 1) <code>crHP</code> 2) Arrow Kick 3) OD on a real read</p>
+      </div>
+
+      <div class="paper">
+        <h3>The Devil Inside</h3>
+        <div class="notation">⬇️⬇️ + P</div>
+        <p>Manual drink. After earned space / KD. Tap drinks. Holding in neutral is a dare.</p>
+      </div>
+
+      <div class="paper">
+        <h3>Luminous Dive Kick (DL1+)</h3>
+        <div class="notation">Forward jump → ⬇️↙️⬅️ + K</div>
+        <p>Space control / approach. Lab <strong>LK</strong> first. Don’t spam heavy dive from fullscreen.</p>
+      </div>
+
+      <div class="paper">
+        <h3>Bakkai (DL2+)</h3>
+        <div class="notation">⬇️↘️➡️ + K</div>
+        <p>Big convert. Projectile invuln on a <strong>read</strong>, not magic reaction from anywhere. Unsafe raw on block. Add <em>one</em> Bakkai confirm once DL2 feels natural.</p>
+      </div>
+
+      <div class="paper">
+        <h3>Tenshin (DL3+)</h3>
+        <div class="notation">➡️↘️⬇️↙️⬅️ + K</div>
+        <p>Command grab setup tool. Threatens turtling. Learn existence first, perfect routing second.</p>
+      </div>
+
+      <div class="paper">
+        <h3>Deprioritize</h3>
+        <ul class="mb-0">
+          <li>SA2 drink routing as a lifestyle</li>
+          <li>DL4 Hermit Punch gambling on block</li>
+          <li>Fancy OD Bakkai → super every interaction</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ROUTES -->
+    <section id="routes" class="section-block">
+      <h2 class="section-title">04 — Trusted Routes</h2>
+      <p class="section-sub">Five combos. Master these. Close the tab on the rest.</p>
+
+      <div class="paper">
+        <h3>Route map</h3>
+        <div class="table-wrap">
+          <table class="table table-sm table-sf mb-0">
+            <thead><tr><th>ID</th><th>Name</th><th>DL</th><th>Job</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td>Light → Drink</td><td>0+</td><td>Safe convert + build</td></tr>
+              <tr><td><strong>B</strong></td><td>Medium poke</td><td>0+</td><td>Money route</td></tr>
+              <tr><td><strong>C</strong></td><td>Sweep → Drink</td><td>0+</td><td>KD + drink</td></tr>
+              <tr><td><strong>D</strong></td><td>DL2 confirm</td><td>2+</td><td>Stronger ender</td></tr>
+              <tr><td><strong>E</strong></td><td>Simple punish</td><td>0+</td><td>They messed up</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small mb-0 text-muted" style="color:#5a6578 !important;">Patch note: confirm cancels in Training Mode after updates.</p>
+      </div>
+
+      <div class="paper">
+        <div class="d-flex gap-2 align-items-center mb-1">
+          <span class="badge badge-rec">Recommended</span>
+          <h3 class="mb-0 mt-0">Route A — Light Confirm → Drink</h3>
+        </div>
+        <div class="notation">crLK > crLP > sLK xx ⬇️↘️➡️ + LP ~ ➡️ + K ~ ➡️ + K</div>
+        <p>Locks a drink via Freeflow Kicks while climbing to DL2. Easy–medium. High reliability.</p>
+        <p><strong>Upgrade (DL2+ damage/oki):</strong> end with punches instead of kicks.</p>
+        <div class="callout yellow"><strong>Drill:</strong> Only finish kicks when you see hit. 25 reps.</div>
+      </div>
+
+      <div class="paper">
+        <div class="d-flex gap-2 align-items-center mb-1">
+          <span class="badge badge-rec">Recommended</span>
+          <h3 class="mb-0 mt-0">Route B — Medium Poke (MONEY)</h3>
+        </div>
+        <div class="notation">crMK xx ⬇️↘️➡️ + MP ~ ➡️ + P ~ ➡️ + P</div>
+        <p>Your autopilot neutral reward. On block → stop after Freeflow hit 1.</p>
+        <p><strong>Drink variant (below DL2):</strong></p>
+        <div class="notation">crMK xx ⬇️↘️➡️ + MP ~ ➡️ + K ~ ➡️ + K</div>
+        <div class="callout yellow"><strong>Drill:</strong> 10 min — only cancel on hit. Track clean vs panic cancels.</div>
+      </div>
+
+      <div class="paper">
+        <div class="d-flex gap-2 align-items-center mb-1">
+          <span class="badge badge-rec">Recommended</span>
+          <h3 class="mb-0 mt-0">Route C — Sweep → Drink</h3>
+        </div>
+        <div class="notation">crHK ~ HK ~ P</div>
+        <p>Phantom Sway. Easy input, medium to confirm under pressure. Do <strong>not</strong> finish on block.</p>
+        <div class="callout yellow"><strong>Drill:</strong> Confirm ×15 → dash → <code>sMK</code> meaty.</div>
+      </div>
+
+      <div class="paper">
+        <div class="d-flex gap-2 align-items-center mb-1">
+          <span class="badge badge-drink">DL2+</span>
+          <h3 class="mb-0 mt-0">Route D — Bakkai path</h3>
+        </div>
+        <div class="notation">sMP > sLP > sLK > sMP xx ⬇️↘️➡️ + LK</div>
+        <p>Bitter Strikes needs DL1+; Bakkai needs DL2+.</p>
+        <p><strong>Fallback:</strong></p>
+        <div class="notation">crMK xx ⬇️↘️➡️ + LK</div>
+        <p class="mb-0">Or keep Route B until D is 8/10 in lab.</p>
+      </div>
+
+      <div class="paper">
+        <div class="d-flex gap-2 align-items-center mb-1">
+          <span class="badge badge-rec">Recommended</span>
+          <h3 class="mb-0 mt-0">Route E — Simple Punish</h3>
+        </div>
+        <div class="notation">crMP > crMK xx ⬇️↘️➡️ + MP ~ ➡️ + P ~ ➡️ + P</div>
+        <div class="callout yellow"><strong>Drill:</strong> Record something unsafe. Punish only with E. 20 reps.</div>
+      </div>
+
+      <div class="paper">
+        <h3>Anti-air “combo”</h3>
+        <p><span class="badge badge-rec">Recommended</span> <code>crHP</code>. Take the win. Reset neutral.</p>
+        <p>Optional Arrow Kick when proven in lab. No aerial conversion chase until AA rate is already good.</p>
+
+        <h3>Not learning yet</h3>
+        <ul>
+          <li>Corner max PC trees</li>
+          <li>Multi-DR juggle poetry</li>
+          <li>SA3 from every starter</li>
+          <li>“20 Freeflow enders”</li>
+        </ul>
+
+        <h3>Weekly mastery check</h3>
+        <ul class="mb-0">
+          <li>☐ Route A lands in matches</li>
+          <li>☐ Route B automatic from <code>crMK</code></li>
+          <li>☐ Stop full rekka on block most of the time</li>
+          <li>☐ Reach Drink 2 most rounds without donating a bar to greed</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DEFENSE -->
+    <section id="defense" class="section-block">
+      <h2 class="section-title">05 — Defense</h2>
+      <p class="section-sub">Stop dying first. Offense gets the credit later.</p>
+
+      <div class="paper">
+        <h3>Defense package</h3>
+        <div class="table-wrap">
+          <table class="table table-sm table-sf mb-0">
+            <thead><tr><th>Problem</th><th>Recommended</th></tr></thead>
+            <tbody>
+              <tr><td>Jump-in</td><td><code>crHP</code></td></tr>
+              <tr><td>Cross-up / messy jump</td><td>Arrow Kick when ready; else block + punish</td></tr>
+              <tr><td>Wake-up meaty</td><td>Block / delay tech; OD Arrow Kick on a read</td></tr>
+              <tr><td>Drive Impact</td><td>Pick ONE plan: multi-hit · DI back · Perfect Parry</td></tr>
+              <tr><td>Fireballs</td><td>Walk / PP / jump; Dive Kick &amp; Bakkai situational</td></tr>
+              <tr><td>Throw loops</td><td>Delay tech; shimmy later</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="paper">
+        <h3>Anti-Air</h3>
+        <p><span class="badge badge-rec">Recommended</span> <code>crHP</code> — consistency over conversion.</p>
+        <div class="callout yellow"><strong>Drill:</strong> 50 AAs both sides. Below ~70% clean — stay here, no Arrow Kick upgrade yet.</div>
+        <p><strong>Upgrade:</strong> <code>➡️⬇️↘️+K</code> (LK often easiest).<br />
+        <strong>Wake-up invuln:</strong> OD Arrow Kick on a strong meaty read — not every wake-up.</p>
+
+        <h3>Wake-up defaults</h3>
+        <ol>
+          <li><strong>Block</strong> first meaty period — gather info</li>
+          <li><strong>Delay tech</strong> if they’re throw-happy</li>
+          <li><strong>Reversal</strong> only after the same meaty killed you twice</li>
+        </ol>
+        <div class="callout">Old-school truth: waking up DP every time is how you stay Silver.</div>
+
+        <h3>DI plan — pick one for a week</h3>
+        <ul>
+          <li><strong>A:</strong> See DI → DI back</li>
+          <li><strong>B:</strong> Prefer multi-hits in pressure (<code>sHP</code>)</li>
+          <li><strong>C:</strong> Perfect Parry when you can react</li>
+        </ul>
+        <p>Do not rotate all three randomly mid-match.</p>
+
+        <h3>Burnout / panic</h3>
+        <ul>
+          <li>Stop gambling OD unless it’s the round</li>
+          <li>Prefer blocking and taking your turn later</li>
+          <li>SA1 reversal is slow (10f) — not a magic meaty beater</li>
+        </ul>
+
+        <h3>Common mistakes</h3>
+        <ol>
+          <li>Jumping away from pressure</li>
+          <li>Reversaling every wake-up</li>
+          <li>Up-back forever vs throw characters</li>
+          <li>Skipping AA lab</li>
+        </ol>
+
+        <h3>Daily drill sheet</h3>
+        <ul class="mb-0">
+          <li><strong>AA 5 min:</strong> jump-ins → <code>crHP</code></li>
+          <li><strong>Wake-up 5 min:</strong> block + delay tech only</li>
+          <li><strong>DI 3 min:</strong> only your chosen plan</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SITUATIONS -->
+    <section id="situations" class="section-block">
+      <h2 class="section-title">06 — Situations</h2>
+      <p class="section-sub">If X → do Y. Match-day cheat sheet.</p>
+
+      <div class="paper">
+        <h3>Neutral</h3>
+        <div class="table-wrap">
+          <table class="table table-sm table-sf mb-0">
+            <thead><tr><th>If…</th><th>Do…</th></tr></thead>
+            <tbody>
+              <tr><td>Midrange &amp; patient</td><td>Walk + <code>crMK</code> / <code>sMK</code></td></tr>
+              <tr><td>They whiff</td><td>Route B or spaced Swagger</td></tr>
+              <tr><td>They jump</td><td><code>crHP</code></td></tr>
+              <tr><td>Drink 0 &amp; restless</td><td>Don’t drink in their face</td></tr>
+              <tr><td>DL1+ vs fireballs</td><td>LK Dive Kick / later Bakkai on read</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>You got a hit</h3>
+        <div class="table-wrap">
+          <table class="table table-sm table-sf mb-0">
+            <thead><tr><th>If…</th><th>Do…</th></tr></thead>
+            <tbody>
+              <tr><td>Lights close</td><td>Route A (Kicks if &lt; DL2)</td></tr>
+              <tr><td><code>crMK</code> hits</td><td>Route B (Kicks if &lt; DL2)</td></tr>
+              <tr><td>Sweep hits</td><td>Route C</td></tr>
+              <tr><td>DL2+ clean</td><td>Route D — or keep B if shaky</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>You got a knockdown</h3>
+        <div class="tree">Below Drink 2?
+  YES → Drink path
+  NO  → Oki: dash → meaty sMK / throw threat</div>
+        <p>Meaty while learning: <code>sMK</code> · Throw threat after they show late buttons.</p>
+
+        <h3>They’re blocking everything</h3>
+        <ul>
+          <li>Tick lights → throw</li>
+          <li>They delay tech → notice it; shimmy later</li>
+          <li>DL3+ turtles → Tenshin becomes real (don’t force early)</li>
+        </ul>
+
+        <h3>They’re pressuring you</h3>
+        <ul>
+          <li>First wake-up in the set → block</li>
+          <li>Same meaty twice → OD Arrow Kick <em>or</em> DI plan</li>
+          <li>Throw loops → delay tech</li>
+          <li>Unsure → take chip sometimes rather than exploding</li>
+        </ul>
+
+        <h3>Drive checks</h3>
+        <ul>
+          <li>DI in your strings → your chosen DI plan</li>
+          <li>About to finish Freeflow on block → <strong>don’t</strong></li>
+          <li>SA2 emergency power → lab later, not required for Silver basics</li>
+        </ul>
+      </div>
+
+      <div class="paper">
+        <h3>Round start script</h3>
+        <ol>
+          <li>Walk, don’t jump</li>
+          <li>Establish <code>crMK</code> respect</li>
+          <li>First clean convert → drink ender if Drink &lt; 2</li>
+          <li>Anti-air the first jump</li>
+          <li>At Drink 2, play for the life lead</li>
+        </ol>
+        <div class="mantra">That’s an entire Silver gameplan.</div>
+
+        <h3>Post-match review (only these)</h3>
+        <ol class="mb-0">
+          <li>Did I anti-air?</li>
+          <li>Did I full-rekka on block?</li>
+          <li>Did I reach Drink 2?</li>
+          <li>Did I die drinking?</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- COACH -->
+    <section id="coach" class="section-block">
+      <h2 class="section-title">Coach Prompt</h2>
+      <p class="section-sub">Paste into another AI so it stops cooking you with 14 DR poems.</p>
+
+      <div class="paper">
+        <h3>Jamie Coach v0.2 — condensed</h3>
+        <ul>
+          <li>Expert SF6 coach, <strong>Jamie only</strong>, for Silver old-school player</li>
+          <li>Reliability over max damage · one Recommended + one upgrade max</li>
+          <li>Don’t invent frame data — say when unsure</li>
+          <li>Always factor Drink Level</li>
+          <li>End with one Training Mode drill</li>
+          <li>Arrow notation, not numpad (unless asked)</li>
+          <li>Default routes A–E · AA = <code>crHP</code> first · Drink 2 is the spike</li>
+          <li>Mantras: Hit finish / Block stop · Below DL2+KD → drink</li>
+        </ul>
+        <p class="mb-0 small">Full text lives in <code>coach-system-prompt.md</code> in this folder.</p>
+      </div>
+
+      <div class="paper no-print">
+        <h3>Print / PDF</h3>
+        <p class="mb-0">Safari or Chrome → Share / Print → <strong>Save as PDF</strong>. Sticky nav hides automatically when printing.</p>
+      </div>
+    </section>
+
+    <p class="text-center small mt-2 mb-4" style="color: var(--sf-muted);">
+      Jamie Field Manual · Silver Edition · HERE COMES A NEW CHALLENGER
+    </p>
+  </main>
+
+  <nav class="sticky-nav no-print" aria-label="Section navigation">
+    <div class="nav-scroll" id="sectionNav">
+      <a href="#home">Home</a>
+      <a href="#philosophy">00</a>
+      <a href="#buttons">01</a>
+      <a href="#drink">02</a>
+      <a href="#specials">03</a>
+      <a href="#routes">04</a>
+      <a href="#defense">05</a>
+      <a href="#situations">06</a>
+      <a href="#coach">AI</a>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const links = [...document.querySelectorAll("#sectionNav a")];
+      const sections = links
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      function setActive() {
+        let current = sections[0];
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= 120) current = section;
+        }
+        links.forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + current.id);
+        });
+      }
+
+      setActive();
+      window.addEventListener("scroll", setActive, { passive: true });
+    })();
+  </script>
+</body>
+</html>
